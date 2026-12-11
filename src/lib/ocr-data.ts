@@ -38,7 +38,8 @@ export async function fetchLeagues(): Promise<League[]> {
     supabase.from("tenants").select("*").eq("status", "active").order("name"),
     fetchCatalogVisible(),
   ]);
-  if (error || !data?.length) return DEMO_LEAGUES;
+  // Con la base conectada nunca se muestran datos de demostración: si está vacía (o falla la consulta), el sitio queda vacío.
+  if (error || !data?.length) return [];
   const leagues = data as unknown as League[];
   // Catálogo oculto: solo la muestra (sin caer a los datos de demostración).
   return visible ? leagues : leagues.filter((l) => l.is_showcase);
@@ -50,7 +51,7 @@ export async function fetchEvents(): Promise<OcrEvent[]> {
     .from("events")
     .select("*, categories:event_categories(*)")
     .order("date");
-  if (error || !data?.length) return DEMO_EVENTS;
+  if (error || !data?.length) return [];
   const visible = await fetchCatalogVisible();
   // Una categoría con precio 0 aún no está lista: no se muestra ni se puede elegir hasta que el director le ponga precio.
   const events = (data as unknown as OcrEvent[]).map((e) => ({ ...e, categories: (e.categories ?? []).filter((c) => Number(c.price) > 0) }));
