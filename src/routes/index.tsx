@@ -143,74 +143,78 @@ function Home() {
         <section className="mx-auto max-w-7xl px-4 pt-16 sm:px-6"><CatalogHiddenBanner /></section>
       ) : null}
 
-      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <h2 className="font-display text-4xl">{catalogVisible ? "Ligas departamentales" : "Una liga de ejemplo"}</h2>
-            <p className="mt-2 text-muted-foreground">Elige tu sede: cada liga tiene su marca, sus carreras y su comunidad.</p>
+      {catalogVisible || active.length > 0 ? (
+        <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <h2 className="font-display text-4xl">{catalogVisible ? "Ligas departamentales" : "Una liga de ejemplo"}</h2>
+              <p className="mt-2 text-muted-foreground">Elige tu sede: cada liga tiene su marca, sus carreras y su comunidad.</p>
+            </div>
+            <Button asChild variant="ghost">
+              <Link to="/ligas">Ver todas <ArrowRight className="ml-2 size-4" /></Link>
+            </Button>
           </div>
-          <Button asChild variant="ghost">
-            <Link to="/ligas">Ver todas <ArrowRight className="ml-2 size-4" /></Link>
-          </Button>
-        </div>
-        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {active.slice(0, 6).map((league) => (
-            <Link key={league.id} to="/ligas/$slug" params={{ slug: league.slug }}>
-              <Card className="h-full overflow-hidden border-border/70 transition-colors hover:border-primary">
-                <div className="h-2 w-full" style={{ background: `linear-gradient(90deg, ${league.primary_color}, ${league.secondary_color})` }} />
-                <CardContent className="p-5">
-                  <p className="font-display text-2xl">{league.department}</p>
-                  <p className="mt-1 flex items-center gap-1.5 text-sm text-muted-foreground">
-                    <MapPin className="size-3.5" /> {league.city}
-                  </p>
-                  <p className="mt-3 line-clamp-2 text-sm text-muted-foreground">{league.description}</p>
-                  <p className="mt-4 flex items-center gap-1.5 text-sm font-medium">
-                    <Users className="size-4 text-primary" /> {athleteCounts.get(league.id) ?? 0} atletas
-                  </p>
-                </CardContent>
-              </Card>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <section className="border-y border-border bg-card/40">
-        <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
-          <h2 className="font-display text-4xl">{catalogVisible ? "Próximas carreras" : "Una carrera de ejemplo"}</h2>
-          {upcoming.length === 0 ? (
-            <p className="mt-4 text-muted-foreground">No hay carreras próximas publicadas por el momento.</p>
-          ) : (
-          <div className="mt-8 grid gap-5 lg:grid-cols-3">
-            {upcoming.map((event) => {
-              const league = leagueById(event.tenant_id);
-              return (
-                <Card key={event.id} className="border-border/70">
-                  <CardContent className="p-6">
-                    <div className="mb-3 flex flex-wrap gap-2">
-                      <Badge variant="outline">{league?.department}</Badge>
-                      {event.status === "finished" ? <Badge variant="secondary">Terminada</Badge> : null}
-                    </div>
-                    <p className="font-display text-3xl leading-tight">{event.title}</p>
-                    <p className="mt-3 flex items-center gap-2 text-sm text-muted-foreground">
-                      <CalendarDays className="size-4" /> {formatDate(event.date)}
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {active.slice(0, 6).map((league) => (
+              <Link key={league.id} to="/ligas/$slug" params={{ slug: league.slug }}>
+                <Card className="h-full overflow-hidden border-border/70 transition-colors hover:border-primary">
+                  <div className="h-2 w-full" style={{ background: `linear-gradient(90deg, ${league.primary_color}, ${league.secondary_color})` }} />
+                  <CardContent className="p-5">
+                    <p className="font-display text-2xl">{league.department}</p>
+                    <p className="mt-1 flex items-center gap-1.5 text-sm text-muted-foreground">
+                      <MapPin className="size-3.5" /> {league.city}
                     </p>
-                    <p className="mt-1 flex items-center gap-2 text-sm text-muted-foreground">
-                      <MapPin className="size-4" /> {event.location}
+                    <p className="mt-3 line-clamp-2 text-sm text-muted-foreground">{league.description}</p>
+                    <p className="mt-4 flex items-center gap-1.5 text-sm font-medium">
+                      <Users className="size-4 text-primary" /> {athleteCounts.get(league.id) ?? 0} atletas
                     </p>
-                    <p className="mt-4 text-sm">
-                      {event.distance_km} km · {event.obstacles} obstáculos
-                    </p>
-                    <Button asChild className="mt-5 w-full">
-                      <Link to="/eventos/$eventId" params={{ eventId: event.id }}>{event.status === "finished" ? "Ver carrera" : "Inscribirme"}</Link>
-                    </Button>
                   </CardContent>
                 </Card>
-              );
-            })}
+              </Link>
+            ))}
           </div>
-          )}
-        </div>
-      </section>
+        </section>
+      ) : null}
+
+      {catalogVisible || upcoming.length > 0 ? (
+        <section className="border-y border-border bg-card/40">
+          <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
+            <h2 className="font-display text-4xl">{catalogVisible ? "Próximas carreras" : "Una carrera de ejemplo"}</h2>
+            {upcoming.length === 0 ? (
+              <p className="mt-4 text-muted-foreground">No hay carreras próximas publicadas por el momento.</p>
+            ) : (
+            <div className="mt-8 grid gap-5 lg:grid-cols-3">
+              {upcoming.map((event) => {
+                const league = leagueById(event.tenant_id);
+                return (
+                  <Card key={event.id} className="border-border/70">
+                    <CardContent className="p-6">
+                      <div className="mb-3 flex flex-wrap gap-2">
+                        <Badge variant="outline">{league?.department}</Badge>
+                        {event.status === "finished" ? <Badge variant="secondary">Terminada</Badge> : null}
+                      </div>
+                      <p className="font-display text-3xl leading-tight">{event.title}</p>
+                      <p className="mt-3 flex items-center gap-2 text-sm text-muted-foreground">
+                        <CalendarDays className="size-4" /> {formatDate(event.date)}
+                      </p>
+                      <p className="mt-1 flex items-center gap-2 text-sm text-muted-foreground">
+                        <MapPin className="size-4" /> {event.location}
+                      </p>
+                      <p className="mt-4 text-sm">
+                        {event.distance_km} km · {event.obstacles} obstáculos
+                      </p>
+                      <Button asChild className="mt-5 w-full">
+                        <Link to="/eventos/$eventId" params={{ eventId: event.id }}>{event.status === "finished" ? "Ver carrera" : "Inscribirme"}</Link>
+                      </Button>
+                    </CardContent>
+                  </Card>
+                );
+              })}
+            </div>
+            )}
+          </div>
+        </section>
+      ) : null}
 
       <SiteFooter />
     </div>
