@@ -83,7 +83,7 @@ function Home() {
       <section className="surface-grit border-b border-border">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 py-20 sm:px-6 lg:grid-cols-[1.15fr_1fr] lg:py-28">
           <div>
-            <Badge className="mb-5 bg-secondary text-secondary-foreground">Temporada 2026 · Camino al Mundial</Badge>
+            <Badge className="mb-5 bg-secondary text-secondary-foreground">Temporada 2027</Badge>
             <h1 className="font-display text-6xl leading-[0.95] sm:text-7xl lg:text-8xl">
               UNA FEDERACIÓN.
               <br />
@@ -105,9 +105,9 @@ function Home() {
             </div>
             <div className="mt-10 grid max-w-lg grid-cols-3 gap-6">
               {[
-                { value: "32", label: "Departamentos" },
-                { value: "1.8K", label: "Atletas activos" },
-                { value: "24", label: "Carreras al año" },
+                { value: "3", label: "Ligas" },
+                { value: "1.000", label: "Atletas (aprox.)" },
+                { value: "20", label: "Carreras al año (aprox.)" },
               ].map((s) => (
                 <div key={s.label}>
                   <p className="font-display text-4xl text-primary">{s.value}</p>
